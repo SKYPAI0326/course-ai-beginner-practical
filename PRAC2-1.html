@@ -1,92 +1,702 @@
-<!DOCTYPE html>
-
-
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRAC2-1 把完整企劃做成十頁 Gamma 提案簡報｜AI 入門即戰力</title>
 <meta name="description" content="每人獨立選完整企劃，核對十頁大綱，在 Gamma 生成、具體修訂並匯出重開十頁 PDF。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="PRAC2-1 把完整企劃做成十頁 Gamma 提案簡報｜AI 入門即戰力">
-<meta property="og:description" content="每人獨立選完整企劃，核對十頁大綱，在 Gamma 生成、具體修訂並匯出重開十頁 PDF。">
-<meta property="og:url" content="https://skypai0326.github.io/course-ai-beginner-practical/PRAC2-1.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PRAC2-1 把完整企劃做成十頁 Gamma 提案簡報｜AI 入門即戰力">
-<meta name="twitter:description" content="每人獨立選完整企劃，核對十頁大綱，在 Gamma 生成、具體修訂並匯出重開十頁 PDF。">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-ai-beginner-practical/PRAC2-1.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-<style>
-:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#245e8c;--c-a2:#245e8c;--c-a3:#2a6b5e;--c-a4:#355573;--c-a5:#3c5a73;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
-.skip-link:focus{left:0}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.72rem;color:var(--c-text);border:1px solid var(--c-border);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);opacity:.75;width:0%;transition:width .1s}
-.page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--c-muted);text-decoration:none;margin-bottom:28px}
-.back-link:hover{color:var(--c-text)}
-.hero-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em;max-width:22ch}
-.lesson-tagline{font-size:.95rem;color:var(--c-muted);line-height:1.9;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
-.outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
-.lesson-section{max-width:var(--content-w);margin:0 auto;padding:32px 48px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:var(--c-text)}
-.section-rule{border:0;border-top:1px solid var(--c-border-soft);margin:40px auto;max-width:var(--content-w)}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.9;margin-bottom:16px}
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
 
-/* 完整教學資料表與程式，窄螢幕保留內容並在容器內捲動 */
-.table-scroll{max-width:100%;overflow-x:auto;margin:24px 0}
-.lesson-table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.8;text-align:left}
-.lesson-table th,.lesson-table td{padding:12px 16px;border-bottom:1px solid var(--c-border);vertical-align:top}
-.lesson-table th{font-weight:500;background:var(--c-surface);white-space:nowrap}
-.code-block{max-width:100%;overflow-x:auto;padding:20px;background:var(--c-text);color:var(--c-bg);border-radius:var(--radius);font-size:.85rem;line-height:1.7;margin:24px 0}
-/* 編輯式 intro-band（取代 v2 context-box；兩者擇一） */
-.intro-band{padding:4px 0 4px 24px;margin:0 0 32px;border-left:1px solid var(--c-text)}
-.intro-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
-.intro-text{font-size:.92rem;color:var(--c-muted);line-height:1.9}
-/* 統一單色 callout */
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout.info,.callout.tip,.callout.key{background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout-icon{flex-shrink:0;font-size:1.1rem}
-.callout-body{font-size:.9rem;line-height:1.85}
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-text);text-decoration:none;padding:10px 20px;border:1px solid var(--c-border);border-radius:var(--radius);transition:background .2s,border-color .2s}
-.nav-btn:hover{background:rgba(36,94,140,.07);border-color:var(--c-text)}
-.nav-btn.primary{background:var(--c-a4);color:#fff;border-color:var(--c-text)}
-.nav-btn.primary:hover{filter:brightness(.92)}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-.footer-meta{font-size:.7rem;color:var(--c-faint);margin-left:auto;letter-spacing:.05em}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:600px){.topbar,.page-hero,.lesson-section,.nav-footer,.footer{padding-left:24px;padding-right:24px}.lesson-title{max-width:100%}}
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
 
-.lesson-page .step-block[id],.lesson-page .lesson-section[id],.lesson-page .learner-workbench[id]{scroll-margin-top:144px;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
 
-@media(max-width:760px){.lesson-page .step-block[id],.lesson-page .lesson-section[id],.lesson-page .learner-workbench[id]{scroll-margin-top:192px;}}
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
 
-.lesson-page .step-block{padding:18px 0;border-bottom:1px solid var(--c-border);}.lesson-page .step-circle{display:none;}.lesson-page .step-heading{font-weight:700;line-height:1.6;margin-bottom:8px;}
-</style>
-<link href="assets/layout-redesign.css" rel="stylesheet"/><style>html{scroll-behavior:auto}.material-disclosure{margin:20px 0;padding:16px;border:1px solid var(--c-border);border-radius:var(--radius)}summary{cursor:pointer;font-weight:500}.material-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}.material-controls button{font:inherit;background:transparent;cursor:pointer}.source-text{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;overflow-x:auto;font:inherit;font-size:.85rem;line-height:1.8;padding:18px;background:var(--c-surface)}.lesson-section ul,.lesson-section ol{padding-left:24px;margin:16px 0}.lesson-section blockquote{border-left:1px solid var(--c-border);padding-left:20px;margin:20px 0}.lesson-quicknav{display:flex;flex-wrap:wrap;gap:16px;max-width:1120px;margin:auto;padding:0 48px 24px}.lesson-quicknav a{font-size:.85rem;color:var(--c-text)}@media(max-width:760px){.topbar-sub{display:none}.topbar .logo,.topbar-tag{white-space:nowrap}.lesson-quicknav{padding-left:24px;padding-right:24px}.material-controls .nav-btn{white-space:normal;text-align:left}.source-text{padding:12px}}</style></head>
-<body class="lesson-page"><style id="_gs">
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"],figure[data-kind="互動"]{--layout-ink:#344552; --layout-blue:#245e8c; --layout-blue-dark:#1b4a70; --layout-paper:#f7fafc; --layout-surface:#eef3f9; --layout-line:#dee7ef; --layout-soft:#e8eef4}
+figure[data-kind="示意"],figure[data-kind="互動"]{--layout-blue:#245e8c; --layout-blue-dark:#1b4a70}
+figure[data-kind="示意"] .topbar,figure[data-kind="互動"] .topbar{min-height: 64px; height: 64px; padding-left: clamp(24px, 5vw, 72px); padding-right: clamp(24px, 5vw, 72px); background: var(--layout-paper); backdrop-filter: none;}
+figure[data-kind="示意"] .lesson-start,figure[data-kind="互動"] .lesson-start{display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; margin-top: 24px; padding: 16px 18px; border: 1px solid var(--layout-line); border-left: 3px solid var(--layout-blue); background: var(--layout-surface);}
+figure[data-kind="示意"] .lesson-start-label,figure[data-kind="互動"] .lesson-start-label{display: block; margin-bottom: 4px; color: var(--layout-blue); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;}
+figure[data-kind="示意"] .lesson-start strong,figure[data-kind="互動"] .lesson-start strong{display: block; color: var(--layout-ink); font-size: 0.95rem; line-height: 1.55;}
+figure[data-kind="示意"] .lesson-start-copy,figure[data-kind="互動"] .lesson-start-copy{color: var(--layout-ink); font-size: 0.82rem; line-height: 1.7;}
+figure[data-kind="示意"] .completion-line,figure[data-kind="互動"] .completion-line{margin: 20px 0 4px; padding: 14px 16px; border-left: 3px solid var(--layout-blue); background: var(--layout-surface); color: var(--layout-ink); font-size: 0.86rem; line-height: 1.8;}
+figure[data-kind="示意"] .completion-line strong,figure[data-kind="互動"] .completion-line strong{color: var(--layout-blue-dark);}
+figure[data-kind="示意"] .lesson-quicknav,figure[data-kind="互動"] .lesson-quicknav{position: sticky; z-index: 40; display: flex; align-items: center; gap: 6px; max-width: 1120px; margin: 0 auto; padding: 9px clamp(24px, 5vw, 72px); overflow-x: auto; overscroll-behavior-inline: contain; border-top: 1px solid var(--layout-soft); border-bottom: 1px solid var(--layout-line); background: rgba(247,250,252, 0.97); scrollbar-width: thin; white-space: nowrap;}
+figure[data-kind="示意"] .lesson-quicknav,figure[data-kind="互動"] .lesson-quicknav{top: 66px;}
+figure[data-kind="示意"] .lesson-section[id],figure[data-kind="互動"] .lesson-section[id]{scroll-margin-top: 118px;}
+figure[data-kind="示意"] a,figure[data-kind="互動"] a{flex: 0 0 auto; padding: 5px 9px; color: var(--layout-ink); border: 1px solid transparent; font-size: 0.75rem; text-decoration: none;}
+figure[data-kind="示意"] a:hover,figure[data-kind="互動"] a:hover,figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible{border-color: rgba(36,94,140, 0.45); color: var(--layout-blue-dark); background: rgba(255, 255, 255, 0.5);}
+figure[data-kind="示意"] main#main > .section-rule,figure[data-kind="互動"] main#main > .section-rule{max-width: 1120px; margin: 0 auto;}
+figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{padding-left: clamp(24px, 5vw, 72px); padding-right: clamp(24px, 5vw, 72px); min-height: 64px;}
+figure[data-kind="示意"] .page-hero,figure[data-kind="互動"] .page-hero{max-width: 1120px; padding: clamp(36px, 5vw, 68px) clamp(24px, 5vw, 72px) clamp(28px, 4vw, 44px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 18px clamp(32px, 6vw, 80px); align-items: start;}
+figure[data-kind="示意"] .lesson-title,figure[data-kind="互動"] .lesson-title{grid-column: 1; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.12; letter-spacing: -0.035em; max-width: 13ch; margin: 0;}
+figure[data-kind="示意"] .lesson-tagline,figure[data-kind="互動"] .lesson-tagline{grid-column: 1; max-width: 48ch; margin: 10px 0 0; font-size: 1rem; line-height: 1.9;}
+figure[data-kind="示意"] .lesson-start,figure[data-kind="互動"] .lesson-start{grid-column: 1;}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{grid-column: 2; grid-row: 3 / span 2; align-self: stretch; margin: 0; padding: 24px; border: 1px solid var(--layout-line); border-top: 3px solid var(--layout-blue); background: var(--layout-surface);}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{color: var(--layout-blue); letter-spacing: 0.16em;}
+figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{top: 64px;}
+figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{max-width: 1120px; padding: clamp(34px, 4vw, 56px) clamp(24px, 5vw, 72px); display: grid; grid-template-columns: minmax(110px, 0.23fr) minmax(0, 1fr); column-gap: clamp(28px, 5vw, 72px); align-items: start; border-top: 1px solid var(--layout-soft);}
+figure[data-kind="示意"] .lesson-section:first-of-type,figure[data-kind="互動"] .lesson-section:first-of-type{border-top: 0;}
+figure[data-kind="示意"] .section-eyebrow,figure[data-kind="互動"] .section-eyebrow{grid-column: 1; grid-row: 1 / span 20; margin: 4px 0 0; position: sticky; top: 92px; color: var(--layout-blue); letter-spacing: 0.1em;}
+figure[data-kind="示意"] :not(.section-eyebrow),figure[data-kind="互動"] :not(.section-eyebrow){grid-column: 2;}
+figure[data-kind="示意"] .section-heading,figure[data-kind="互動"] .section-heading{margin: 0 0 18px; font-size: clamp(1.45rem, 2.25vw, 2rem); line-height: 1.3;}
+figure[data-kind="示意"] .intro-band,figure[data-kind="互動"] .intro-band{margin: 0 0 24px; padding: 16px 20px; border: 1px solid var(--layout-line); background: #fcfdfe;}
+figure[data-kind="示意"] .callout,figure[data-kind="互動"] .callout{border: 1px solid var(--layout-line); border-left: 1px solid var(--layout-line); border-top: 3px solid var(--layout-blue); border-radius: 0; background: var(--layout-surface);}
+figure[data-kind="示意"] .tool-grid,figure[data-kind="互動"] .tool-grid{gap: 20px;}
+figure[data-kind="示意"] .tool-card,figure[data-kind="互動"] .tool-card{border-radius: 0; border-top: 3px solid var(--layout-blue);}
+figure[data-kind="示意"] .tool-tag,figure[data-kind="互動"] .tool-tag{border-radius: 4px;}
+figure[data-kind="示意"] .nav-footer,figure[data-kind="互動"] .nav-footer{max-width: 1120px; padding: 32px clamp(24px, 5vw, 72px) 56px; margin: 0 auto;}
+figure[data-kind="示意"] .nav-btn,figure[data-kind="互動"] .nav-btn{border-radius: 0; padding: 12px 20px;}
+@media (max-width: 760px){figure[data-kind="示意"] .page-hero,figure[data-kind="互動"] .page-hero{display: block; padding: 40px 24px 32px;}}
+@media (max-width: 760px){figure[data-kind="示意"] .lesson-title,figure[data-kind="互動"] .lesson-title,figure[data-kind="示意"] .lesson-tagline,figure[data-kind="互動"] .lesson-tagline,figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display: block;}}
+@media (max-width: 760px){figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{margin-top: 28px;}}
+@media (max-width: 760px){figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{display: block; padding: 32px 24px 40px;}}
+@media (max-width: 760px){figure[data-kind="示意"] .section-eyebrow,figure[data-kind="互動"] .section-eyebrow{position: static; margin: 0 0 10px;}}
+@media (max-width: 760px){figure[data-kind="示意"] :not(.section-eyebrow),figure[data-kind="互動"] :not(.section-eyebrow){display: block;}}
+@media (max-width: 760px){figure[data-kind="示意"] .tool-grid,figure[data-kind="互動"] .tool-grid{grid-template-columns: 1fr;}}
+@media (max-width: 760px){figure[data-kind="示意"] .lesson-title,figure[data-kind="互動"] .lesson-title{max-width: 100%; font-size: clamp(1.9rem, 8vw, 2.6rem);}}
+@media (max-width: 760px){figure[data-kind="示意"] .lesson-quicknav,figure[data-kind="互動"] .lesson-quicknav{padding-left: 24px; padding-right: 24px;}}
+@media (max-width: 760px){figure[data-kind="示意"] .lesson-start,figure[data-kind="互動"] .lesson-start{display: block;}}
+@media (max-width: 760px){figure[data-kind="示意"] .completion-line,figure[data-kind="互動"] .completion-line{padding: 13px 14px;}}
+@media (max-width: 760px){figure[data-kind="示意"] .nav-footer,figure[data-kind="互動"] .nav-footer{padding-left: 24px; padding-right: 24px; align-items: stretch; flex-direction: column;}}
+@media (max-width: 760px){figure[data-kind="示意"] .nav-btn,figure[data-kind="互動"] .nav-btn{font-size: 0.8rem; padding: 10px 12px; justify-content: center;}}
+@media (max-width: 600px){figure[data-kind="示意"] .body-text,figure[data-kind="互動"] .body-text,figure[data-kind="示意"] .intro-text,figure[data-kind="互動"] .intro-text{font-size: 0.98rem;}}
+@media (max-width: 600px){figure[data-kind="示意"] .step-body,figure[data-kind="互動"] .step-body,figure[data-kind="示意"] .scenario-pick,figure[data-kind="互動"] .scenario-pick,figure[data-kind="示意"] .tool-summary,figure[data-kind="互動"] .tool-summary{font-size: 0.9rem;}}
+@media (max-width: 600px){figure[data-kind="示意"] table,figure[data-kind="互動"] table{display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 0.9rem; scrollbar-color: var(--layout-blue) var(--layout-soft);}}
+@media (max-width: 600px){figure[data-kind="示意"] table th,figure[data-kind="互動"] table th,figure[data-kind="示意"] table td,figure[data-kind="互動"] table td{min-width: 140px;}}
+figure[data-kind="示意"] summary,figure[data-kind="互動"] summary{cursor: pointer; list-style: none; border: 1px solid var(--c-border, #dee7ef); border-radius: var(--radius, 8px); background: var(--c-surface, #eef3f9); color: var(--c-text, #344552); font-size: .9rem; font-weight: 700; line-height: 1.7; padding: 14px 18px;}
+figure[data-kind="示意"] summary::-webkit-details-marker,figure[data-kind="互動"] summary::-webkit-details-marker{display: none;}
+figure[data-kind="示意"] summary::before,figure[data-kind="互動"] summary::before{content: '＋'; display: inline-block; color: var(--c-a4, #245e8c); font-size: 1.1rem; margin-right: 10px;}
+figure[data-kind="示意"] summary,figure[data-kind="互動"] summary{border-radius: var(--radius, 8px) var(--radius, 8px) 0 0;}
+figure[data-kind="示意"] summary::before,figure[data-kind="互動"] summary::before{content: '−';}
+figure[data-kind="示意"] .learner-workbench,figure[data-kind="互動"] .learner-workbench{margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0;}
+@media print{figure[data-kind="示意"] summary,figure[data-kind="互動"] summary{display: none;}}
+@media print{figure[data-kind="示意"] .learner-workbench,figure[data-kind="互動"] .learner-workbench{border-radius: 0;}}
+figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{grid-template-columns: minmax(120px, 0.16fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 56px);}
+figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px);}
+figure[data-kind="示意"] .lesson-tagline,figure[data-kind="互動"] .lesson-tagline,figure[data-kind="示意"] .body-text,figure[data-kind="互動"] .body-text,figure[data-kind="示意"] .intro-text,figure[data-kind="互動"] .intro-text{font-size: 0.95rem; line-height: 1.9;}
+figure[data-kind="示意"] .step-body,figure[data-kind="互動"] .step-body,figure[data-kind="示意"] .scenario-pick,figure[data-kind="互動"] .scenario-pick,figure[data-kind="示意"] .tool-summary,figure[data-kind="互動"] .tool-summary{font-size: 0.9rem; line-height: 1.85;}
+figure[data-kind="示意"] .lesson-title,figure[data-kind="互動"] .lesson-title,figure[data-kind="示意"] .section-heading,figure[data-kind="互動"] .section-heading{word-break: keep-all; overflow-wrap: break-word;}
+figure[data-kind="示意"] table th,figure[data-kind="互動"] table th,figure[data-kind="示意"] table td,figure[data-kind="互動"] table td{word-break: keep-all; overflow-wrap: break-word;}
+figure[data-kind="示意"] table th,figure[data-kind="互動"] table th{padding: 14px 14px; line-height: 1.75;}
+figure[data-kind="示意"] table td,figure[data-kind="互動"] table td{padding: 18px 14px; line-height: 1.85;}
+figure[data-kind="示意"] table th:first-child,figure[data-kind="互動"] table th:first-child,figure[data-kind="示意"] table td:first-child,figure[data-kind="互動"] table td:first-child{min-width: 9em; white-space: nowrap;}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes,figure[data-kind="示意"] .lesson-start,figure[data-kind="互動"] .lesson-start,figure[data-kind="示意"] .completion-line,figure[data-kind="互動"] .completion-line,figure[data-kind="示意"] .tool-card,figure[data-kind="互動"] .tool-card,figure[data-kind="示意"] .callout,figure[data-kind="互動"] .callout{border-top-width: 1px;}
+figure[data-kind="示意"] .lesson-start,figure[data-kind="互動"] .lesson-start,figure[data-kind="示意"] .completion-line,figure[data-kind="互動"] .completion-line{border-left-width: 1px;}
+figure[data-kind="示意"] .lesson-start,figure[data-kind="互動"] .lesson-start,figure[data-kind="示意"] .tool-card,figure[data-kind="互動"] .tool-card,figure[data-kind="示意"] .callout,figure[data-kind="互動"] .callout,figure[data-kind="示意"] .nav-btn,figure[data-kind="互動"] .nav-btn{border-radius: 4px;}
+figure[data-kind="示意"] .lesson-quicknav,figure[data-kind="互動"] .lesson-quicknav{scrollbar-color: var(--layout-line) transparent;}
+@media (max-width: 760px){figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{grid-template-columns: 1fr; column-gap: 0; padding: 36px 24px 48px;}}
+@media (max-width: 1100px){figure[data-kind="示意"] table,figure[data-kind="互動"] table{display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-color: var(--layout-blue) var(--layout-soft);}}
+@media (max-width: 600px){figure[data-kind="示意"] .body-text,figure[data-kind="互動"] .body-text,figure[data-kind="示意"] .intro-text,figure[data-kind="互動"] .intro-text{font-size: 0.95rem; line-height: 1.95;}}
+@media (max-width: 600px){figure[data-kind="示意"] table th,figure[data-kind="互動"] table th{padding: 12px;}}
+@media (max-width: 600px){figure[data-kind="示意"] table td,figure[data-kind="互動"] table td{padding: 14px 12px;}}
+@media (max-width: 600px){figure[data-kind="示意"] table th:first-child,figure[data-kind="互動"] table th:first-child,figure[data-kind="示意"] table td:first-child,figure[data-kind="互動"] table td:first-child{min-width: 9em;}}
+figure[data-kind="示意"] a,figure[data-kind="互動"] a{color:#1b4a70}
+@media print{figure[data-kind="示意"] .learner-workbench,figure[data-kind="互動"] .learner-workbench{background:#fff}}
+figure[data-kind="示意"] h2,figure[data-kind="互動"] h2,figure[data-kind="示意"] h3,figure[data-kind="互動"] h3,figure[data-kind="示意"] h4,figure[data-kind="互動"] h4,figure[data-kind="示意"] h5,figure[data-kind="互動"] h5,figure[data-kind="示意"] h6,figure[data-kind="互動"] h6,figure[data-kind="示意"] .tool-name,figure[data-kind="互動"] .tool-name{font-family:'Shippori Mincho',serif}
+figure[data-kind="示意"] .learner-workbench,figure[data-kind="互動"] .learner-workbench{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:24px;margin:32px 0}
+figure[data-kind="示意"] .wb-panel,figure[data-kind="互動"] .wb-panel{border-top:1px solid var(--c-border-soft);padding-top:22px;margin-top:26px}
+figure[data-kind="示意"] .wb-panel:first-of-type,figure[data-kind="互動"] .wb-panel:first-of-type{border-top:none;padding-top:0;margin-top:0}
+figure[data-kind="示意"] .wb-panel h3,figure[data-kind="互動"] .wb-panel h3{font-family:'Shippori Mincho',serif;font-size:1.05rem;margin-bottom:8px}
+figure[data-kind="示意"] .wb-field,figure[data-kind="互動"] .wb-field{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+figure[data-kind="示意"] .wb-field label,figure[data-kind="互動"] .wb-field label{font-size:.8rem;font-weight:500;color:var(--c-text)}
+figure[data-kind="示意"] .wb-field input,figure[data-kind="互動"] .wb-field input,figure[data-kind="示意"] .wb-field textarea,figure[data-kind="互動"] .wb-field textarea{width:100%;border:1px solid var(--c-border);border-radius:var(--radius);background:#fff;color:var(--c-text);font:inherit;font-size:.85rem;line-height:1.7;padding:9px 11px}
+figure[data-kind="示意"] .wb-field textarea,figure[data-kind="互動"] .wb-field textarea{min-height:112px;resize:vertical}
+figure[data-kind="示意"] .wb-field input:focus,figure[data-kind="互動"] .wb-field input:focus,figure[data-kind="示意"] .wb-field textarea:focus,figure[data-kind="互動"] .wb-field textarea:focus{border-color:var(--c-a4);outline:2px solid rgba(36,94,140,.16);outline-offset:1px}
+figure[data-kind="示意"] .wb-check,figure[data-kind="互動"] .wb-check{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;color:var(--c-text);line-height:1.6}
+figure[data-kind="示意"] .wb-check input,figure[data-kind="互動"] .wb-check input{margin-top:5px;accent-color:var(--c-a4)}
+@media print{figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{max-width:none;padding:0}}
+@media print{figure[data-kind="示意"] .learner-workbench,figure[data-kind="互動"] .learner-workbench{border:none;padding:0}}
+@media(max-width:600px){figure[data-kind="示意"] .learner-workbench,figure[data-kind="互動"] .learner-workbench{padding:18px;margin-left:-2px;margin-right:-2px}}
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-a1:#245e8c;--c-a2:#245e8c;--c-a3:#2a6b5e;--c-a4:#355573;--c-a5:#3c5a73;--radius:4px;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8}
+figure[data-kind="示意"] .skip-link,figure[data-kind="互動"] .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
+figure[data-kind="示意"] .skip-link:focus,figure[data-kind="互動"] .skip-link:focus{left:0}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .topbar,figure[data-kind="互動"] .topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
+figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
+figure[data-kind="示意"] .page-hero,figure[data-kind="互動"] .page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
+figure[data-kind="示意"] .lesson-title,figure[data-kind="互動"] .lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em;max-width:22ch}
+figure[data-kind="示意"] .lesson-tagline,figure[data-kind="互動"] .lesson-tagline{font-size:.95rem;color:var(--c-muted);line-height:1.9;margin-bottom:36px}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section{max-width:var(--content-w);margin:0 auto;padding:32px 48px}
+figure[data-kind="示意"] .section-eyebrow,figure[data-kind="互動"] .section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
+figure[data-kind="示意"] .section-heading,figure[data-kind="互動"] .section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-text)}
+figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{border:0;border-top:1px solid var(--c-border-soft);margin:40px auto;max-width:var(--content-w)}
+figure[data-kind="示意"] .body-text,figure[data-kind="互動"] .body-text{font-size:.92rem;color:var(--c-text);line-height:1.9;margin-bottom:16px}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th,figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:12px 16px;border-bottom:1px solid var(--c-border);vertical-align:top}
+figure[data-kind="示意"] th,figure[data-kind="互動"] th{font-weight:500;background:var(--c-surface);white-space:nowrap}
+figure[data-kind="示意"] .code-block,figure[data-kind="互動"] .code-block{max-width:100%;overflow-x:auto;padding:20px;background:var(--c-text);color:var(--c-bg);border-radius:var(--radius);font-size:.85rem;line-height:1.7;margin:24px 0}
+figure[data-kind="示意"] .intro-band,figure[data-kind="互動"] .intro-band{padding:4px 0 4px 24px;margin:0 0 32px;border-left:1px solid var(--c-text)}
+figure[data-kind="示意"] .intro-label,figure[data-kind="互動"] .intro-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
+figure[data-kind="示意"] .intro-text,figure[data-kind="互動"] .intro-text{font-size:.92rem;color:var(--c-muted);line-height:1.9}
+figure[data-kind="示意"] .callout,figure[data-kind="互動"] .callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
+figure[data-kind="示意"] .callout.key,figure[data-kind="互動"] .callout.key{background:var(--c-surface);border-left:2px solid var(--c-text)}
+figure[data-kind="示意"] .callout-body,figure[data-kind="互動"] .callout-body{font-size:.9rem;line-height:1.85}
+figure[data-kind="示意"] .nav-footer,figure[data-kind="互動"] .nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+figure[data-kind="示意"] .nav-btn,figure[data-kind="互動"] .nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-text);text-decoration:none;padding:10px 20px;border:1px solid var(--c-border);border-radius:var(--radius);transition:background .2s,border-color .2s}
+figure[data-kind="示意"] .nav-btn:hover,figure[data-kind="互動"] .nav-btn:hover{background:rgba(36,94,140,.07);border-color:var(--c-text)}
+figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] .reveal,figure[data-kind="互動"] .reveal,figure[data-kind="示意"] .section-rule,figure[data-kind="互動"] .section-rule{opacity:1!important;transform:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+@media(max-width:600px){figure[data-kind="示意"] .topbar,figure[data-kind="互動"] .topbar,figure[data-kind="示意"] .page-hero,figure[data-kind="互動"] .page-hero,figure[data-kind="示意"] .lesson-section,figure[data-kind="互動"] .lesson-section,figure[data-kind="示意"] .nav-footer,figure[data-kind="互動"] .nav-footer,figure[data-kind="示意"] .footer,figure[data-kind="互動"] .footer{padding-left:24px;padding-right:24px}}
+@media(max-width:600px){figure[data-kind="示意"] .lesson-title,figure[data-kind="互動"] .lesson-title{max-width:100%}}
+figure[data-kind="示意"] .step-block[id],figure[data-kind="互動"] .step-block[id],figure[data-kind="示意"] .lesson-section[id],figure[data-kind="互動"] .lesson-section[id],figure[data-kind="示意"] .learner-workbench[id],figure[data-kind="互動"] .learner-workbench[id]{scroll-margin-top:144px;}
+@media(max-width:760px){figure[data-kind="示意"] .step-block[id],figure[data-kind="互動"] .step-block[id],figure[data-kind="示意"] .lesson-section[id],figure[data-kind="互動"] .lesson-section[id],figure[data-kind="示意"] .learner-workbench[id],figure[data-kind="互動"] .learner-workbench[id]{scroll-margin-top:192px;}}
+figure[data-kind="示意"] .step-block,figure[data-kind="互動"] .step-block{padding:18px 0;border-bottom:1px solid var(--c-border);}
+figure[data-kind="示意"] .step-circle,figure[data-kind="互動"] .step-circle{display:none;}
+figure[data-kind="示意"] .step-heading,figure[data-kind="互動"] .step-heading{font-weight:700;line-height:1.6;margin-bottom:8px;}
+figure[data-kind="示意"] summary,figure[data-kind="互動"] summary{cursor:pointer;font-weight:500}
+figure[data-kind="示意"] .material-controls,figure[data-kind="互動"] .material-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0}
+figure[data-kind="示意"] .material-controls button,figure[data-kind="互動"] .material-controls button{font:inherit;background:transparent;cursor:pointer}
+figure[data-kind="示意"] ul,figure[data-kind="互動"] ul,figure[data-kind="示意"] ol,figure[data-kind="互動"] ol{padding-left:24px;margin:16px 0}
+figure[data-kind="示意"] blockquote,figure[data-kind="互動"] blockquote{border-left:1px solid var(--c-border);padding-left:20px;margin:20px 0}
+figure[data-kind="示意"] .lesson-quicknav,figure[data-kind="互動"] .lesson-quicknav{display:flex;flex-wrap:wrap;gap:16px;max-width:1120px;margin:auto;padding:0 48px 24px}
+figure[data-kind="示意"] a,figure[data-kind="互動"] a{font-size:.85rem;color:var(--c-text)}
+@media(max-width:760px){figure[data-kind="示意"] .lesson-quicknav,figure[data-kind="互動"] .lesson-quicknav{padding-left:24px;padding-right:24px}}
+@media(max-width:760px){figure[data-kind="示意"] .material-controls .nav-btn,figure[data-kind="互動"] .material-controls .nav-btn{white-space:normal;text-align:left}}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('ai-beginner-practical_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
+</head>
+<body>
+<style id="_gs">
 #_gate{position:fixed;inset:0;z-index:9999;background:#f7fafc;display:flex;align-items:center;justify-content:center;font-family:'Noto Sans TC',sans-serif}
 #_gate-box{width:100%;max-width:340px;padding:48px 36px;background:#fcfdfe;border:1px solid #dee7ef;border-radius:6px;text-align:center}
 #_gate-title{font-family:'Shippori Mincho',serif;font-size:1.35rem;font-weight:700;color:#344552;margin-bottom:8px}
@@ -96,7 +706,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #_gate-btn{margin-top:12px;width:100%;padding:11px;background:#245e8c;color:#fff;border:none;border-radius:6px;font-size:.85rem;font-family:inherit;cursor:pointer;transition:background .2s}
 #_gate-btn:hover{background:#1b4a70}
 #_gate-err{font-size:.76rem;color:#9a463d;margin-top:10px;min-height:16px}
-</style><div id="_gate">
+</style>
+<div id="_gate">
 <div id="_gate-box">
 <div id="_gate-title">弄一下工作室</div>
 <div id="_gate-sub">課程專屬講義<br/>請輸入課程提供的密碼<br/>本課程採講師發放密碼後自學；若尚未取得或遺失，請回到原報名／課堂通知管道向課程提供者申請或重發</div>
@@ -104,37 +715,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <button id="_gate-btn" onclick="_gc()">進入課程</button>
 <div id="_gate-err"></div>
 </div>
-</div><script>
+</div>
+<script>
 (function(){const K='aibeginner_auth',H='f4e1ded44f5b488c907b18bb3fbc0180ecb86635a08fb4e99590ff57516ca9d7';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-<!-- ＝＝ 若課程需要密碼，從同 slug 既有頁複製 _gate 區塊；不需要則刪除 ＝＝ -->
-<a class="skip-link" href="#main">跳至主要內容</a>
-<header class="topbar">
-<a class="logo" href="https://skypai0326.github.io/courses/index.html" target="_blank" rel="noopener">弄一下工作室</a>
-<div class="topbar-divider"></div>
-<span class="topbar-sub">AI 入門即戰力</span>
-<div class="spacer"></div>
-<span class="topbar-tag">CH2 個人實作</span>
-</header>
-<div aria-label="閱讀進度" aria-valuemax="100" aria-valuemin="0" class="progress-strip" role="progressbar"><div class="progress-fill" id="prog"></div></div>
-<main id="main">
-<div class="page-hero">
-<a class="back-link" href="module1.html" target="_blank" rel="noopener"><span aria-hidden="true">←</span> 返回 課程總覽</a>
-<div class="hero-eyebrow">(PRAC2-1)</div>
-<h1 class="lesson-title">把完整企劃做成十頁 Gamma 提案簡報</h1>
-<p class="lesson-tagline">CH2 後半演練｜從完整企劃做出自己的十頁工作提案。</p>
-<div class="outcomes">
+<a href="#main" class="skip-link">跳至主要內容</a>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">AI 入門即戰力：零基礎的 AI 入門應用</a><span class="tag">第二章 · 2-2</span></header>
+<main data-正文="" id="main"><p data-kind="眉標">(PRAC2-1)</p><h1>把完整企劃做成十頁 Gamma 提案簡報</h1><p data-kind="導言">CH2 後半演練｜從完整企劃做出自己的十頁工作提案。</p><figure data-kind="示意"><div class="outcomes">
 <div class="outcomes-label">學習成果</div>
 <div class="outcome-item">從 A、B 或完整個人企劃擇一，指出主管與核准事項。</div>
 <div class="outcome-item">整理十頁大綱與十段文字，逐項保留來源事實與狀態。</div>
 <div class="outcome-item">完成自己的 Gamma、至少一次具體修訂與重開驗證的十頁 PDF。</div>
-</div>
-</div><nav aria-label="演練步驟" class="lesson-quicknav"><a href="#gamma-source">完整企劃</a><a href="#gamma-outline">十頁大綱</a><a href="#gamma-text">貼入文字</a><a href="#gamma-generate">Gamma生成</a><a href="#gamma-export">修訂與PDF</a><a href="#gamma-handoff">成果檢查</a></nav>
-
-
-
-<!-- 依已審查正文的內容關係增減 lesson-section，不設最低節數。eyebrow 依序 (03)(04)(05)... -->
-
-<div class="lesson-body"><section class="lesson-section" id="gamma-preview"><div class="section-eyebrow">(01)</div><p class="body-text">你要向主管提出一項工作改善，手上已有完整企劃。這次把企劃整理為十頁簡報：開頭讓主管知道請求，中間說明問題、方法、時程與資源，最後回到核准事項。每個重要數字與條件都能回查原文，主管才能評估是否開始試行。</p><p class="body-text">保存十頁大綱、可編輯的 Gamma 簡報與十頁 PDF，供提案說明及日後修改。</p><p class="body-text">先開啟 <a href="assets/workplace/gamma/examples/README.md" target="_blank" rel="noopener">兩份實跑成果</a>，選一份 PDF 看封面與最後核准頁。這就是本次要做的完成物；其中也保留實際大綱初稿，稍後可以比較修改。成品供參考，不要求複製它的版型或措辭。</p><div class="material-controls"><a class="nav-btn" href="assets/workplace/gamma/examples/case-a-gamma.pdf" target="_blank" rel="noopener">看 A：實跑十頁 PDF</a><a class="nav-btn" href="assets/workplace/gamma/examples/case-b-gamma.pdf" target="_blank" rel="noopener">看 B：實跑十頁 PDF</a></div></section><hr class="section-rule"/><section class="lesson-section" id="gamma-source"><div class="section-eyebrow">(02)</div><h2 class="section-heading">先取得一份完整企劃</h2><p class="body-text"><strong>現在使用：</strong>一份完整企劃。這是新的提案任務，不使用 CH2 的 Email。</p><div class="steps-wrap"><div class="step-block" id="gamma-source-1"><div class="step-circle">1</div><div class="step-content"><div class="step-heading">1. 選企劃，複製全文</div><div class="step-body"><p>選 A 報表改善、B 文件交接，或自己的企劃。展開所選企劃，按「複製全文」，保留標題到 P10；自備企劃保留全文。</p><p>企劃應有方法、時程、人力與核准事項。A 的報表、B 的交接材料是核准後的試行工作，本次先製作提案。</p></div></div></div><div class="step-block" id="gamma-source-2"><div class="step-circle">2</div><div class="step-content"><div class="step-heading">2. 讀目的與請求，保存來源</div><div class="step-body"><p>讀 P01 和 P10，找出請哪位主管核准哪些事項；自備企劃用自己的對應段落。</p><p>全文貼入「文字存檔區」，選「來源企劃」，按「下載文字檔」。重開 <code>企劃.txt</code>，核對標題、開頭請求和最後核准事項。</p></div></div></div><div class="step-block" id="gamma-source-3"><div class="step-circle">3</div><div class="step-content"><div class="step-heading">3. 確認兩個工具都能使用</div><div class="step-body"><p>確認對話工具能送出與複製回答。另開<a href="https://gamma.app/" target="_blank" rel="noopener">Gamma</a>，登入帳號，確認能建立簡報。</p><p>找不到入口時請講師協助。遇到付費提示或額度不足時先保存文字，標「Gamma待補」；本課不要求升級。文字存檔區只下載貼入內容，關閉前先下載。</p></div></div></div></div><div class="table-scroll"><table class="lesson-table">
+</div></figure><p data-kind="眉標">(01)</p><p>你要向主管提出一項工作改善，手上已有完整企劃。這次把企劃整理為十頁簡報：開頭讓主管知道請求，中間說明問題、方法、時程與資源，最後回到核准事項。每個重要數字與條件都能回查原文，主管才能評估是否開始試行。</p><p>保存十頁大綱、可編輯的 Gamma 簡報與十頁 PDF，供提案說明及日後修改。</p><p>先開啟 <a href="assets/workplace/gamma/examples/README.md">兩份實跑成果</a>，選一份 PDF 看封面與最後核准頁。這就是本次要做的完成物；其中也保留實際大綱初稿，稍後可以比較修改。成品供參考，不要求複製它的版型或措辭。</p><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" href="assets/workplace/gamma/examples/case-a-gamma.pdf" rel="noopener" target="_blank">看 A：實跑十頁 PDF</a><a class="nav-btn" href="assets/workplace/gamma/examples/case-b-gamma.pdf" rel="noopener" target="_blank">看 B：實跑十頁 PDF</a></div></figure><p data-kind="眉標">(02)</p><h2>先取得一份完整企劃</h2><p><strong>現在使用：</strong>一份完整企劃。這是新的提案任務，不使用 CH2 的 Email。</p><section data-kind="步驟" data-label="1"><h3>1. 選企劃，複製全文</h3><p>選 A 報表改善、B 文件交接，或自己的企劃。展開所選企劃，按「複製全文」，保留標題到 P10；自備企劃保留全文。</p><p>企劃應有方法、時程、人力與核准事項。A 的報表、B 的交接材料是核准後的試行工作，本次先製作提案。</p></section><section data-kind="步驟" data-label="2"><h3>2. 讀目的與請求，保存來源</h3><p>讀 P01 和 P10，找出請哪位主管核准哪些事項；自備企劃用自己的對應段落。</p><p>全文貼入「文字存檔區」，選「來源企劃」，按「下載文字檔」。重開 <code>企劃.txt</code>，核對標題、開頭請求和最後核准事項。</p></section><section data-kind="步驟" data-label="3"><h3>3. 確認兩個工具都能使用</h3><p>確認對話工具能送出與複製回答。另開<a href="https://gamma.app/">Gamma</a>，登入帳號，確認能建立簡報。</p><p>找不到入口時請講師協助。遇到付費提示或額度不足時先保存文字，標「Gamma待補」；本課不要求升級。文字存檔區只下載貼入內容，關閉前先下載。</p></section><table>
 <thead>
 <tr>
 <th>你的選擇</th>
@@ -144,12 +735,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </thead>
 <tbody><tr>
 <td>報表改善</td>
-<td><a href="assets/workplace/gamma/case-a/proposal.md" target="_blank" rel="noopener">A：proposal.md</a></td>
+<td><a href="assets/workplace/gamma/case-a/proposal.md">A：proposal.md</a></td>
 <td>適合業務、財務與報表提案；資訊已包含在企劃，不需先做 Excel</td>
 </tr>
 <tr>
 <td>文件交接</td>
-<td><a href="assets/workplace/gamma/case-b/proposal.md" target="_blank" rel="noopener">B：proposal.md</a></td>
+<td><a href="assets/workplace/gamma/case-b/proposal.md">B：proposal.md</a></td>
 <td>適合行政、教育、服務、人資；真實文件是核准後的試行材料</td>
 </tr>
 <tr>
@@ -157,8 +748,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 <td>開啟自己的完整文字檔</td>
 <td>需有目的、方法、時程、資源與核准事項；不足時先用 A 或 B 完成本次操作</td>
 </tr>
-</tbody></table></div>
-<div class="prac-box" id="gamma-save"><h3>文字存檔區：貼上、下載、重開</h3><p class="body-text">這是三個階段共用的下載工具。①複製來源或回答全文，貼入「貼入全文」。②選檔案用途：來源企劃、十頁大綱或 Gamma 貼入文字。③按「下載文字檔」。④到下載紀錄重開檔案，查看第一段和最後一段。每次先保存目前成果，再用新內容取代輸入框；此處不會自動保存。</p><div class="wb-field"><label for="gamma-save-kind">我要保存的檔案</label><select id="gamma-save-kind"><option value="企劃.txt">來源企劃</option><option value="10頁大綱.md" selected>十頁大綱</option><option value="Gamma貼入文字.txt">Gamma 貼入文字</option></select></div><div class="wb-field"><label for="gamma-save-content">貼入全文</label><textarea id="gamma-save-content" style="width:100%;max-width:100%;box-sizing:border-box;padding:12px;font:inherit" rows="10" placeholder="貼上完整文字後再下載"></textarea></div><button class="nav-btn" id="gamma-save-download" type="button">下載文字檔</button><p class="body-text" id="gamma-save-status" role="status" aria-live="polite"></p></div><details class="material-disclosure"><summary>A：報表改善完整企劃（展開閱讀與複製）</summary><div class="material-controls"><button class="nav-btn" data-gamma-copy="proposal-a" type="button">複製全文</button><a class="nav-btn" download="" href="assets/workplace/gamma/case-a/proposal.md" target="_blank" rel="noopener">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div><pre class="source-text" id="proposal-a"># 部門 AI 報表改善試行企劃
+</tbody></table><figure data-kind="互動" data-value="PRAC2-1.html#1"><div class="prac-box" id="gamma-save"><h3>文字存檔區：貼上、下載、重開</h3><p class="body-text">這是三個階段共用的下載工具。①複製來源或回答全文，貼入「貼入全文」。②選檔案用途：來源企劃、十頁大綱或 Gamma 貼入文字。③按「下載文字檔」。④到下載紀錄重開檔案，查看第一段和最後一段。每次先保存目前成果，再用新內容取代輸入框；此處不會自動保存。</p><div class="wb-field"><label for="gamma-save-kind">我要保存的檔案</label><select id="gamma-save-kind"><option value="企劃.txt">來源企劃</option><option selected="" value="10頁大綱.md">十頁大綱</option><option value="Gamma貼入文字.txt">Gamma 貼入文字</option></select></div><div class="wb-field"><label for="gamma-save-content">貼入全文</label><textarea id="gamma-save-content" placeholder="貼上完整文字後再下載" rows="10" style="width:100%;max-width:100%;box-sizing:border-box;padding:12px;font:inherit"></textarea></div><button class="nav-btn" id="gamma-save-download" type="button">下載文字檔</button></div></figure><details><summary>A：報表改善完整企劃（展開閱讀與複製）</summary><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" download="" href="assets/workplace/gamma/case-a/proposal.md" rel="noopener" target="_blank">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div></figure><pre data-kind="複製"># 部門 AI 報表改善試行企劃
 
 版本：2026-10-07。這是一份教學模擬企劃，供課堂練習使用。試行尚未執行，文中的措施、角色與時程均為提案設定。
 
@@ -244,7 +834,7 @@ LLM 協助澄清與起草，Gamma 協助簡報排版。指標定義、數字核�
 第四週由主管檢視成果能否支持日常討論、數字能否追溯、窗口是否能自行修正及投入時間。符合驗收且窗口能維護時，主管可核准續行；仍有可修復問題時調整流程後再測；必要權限、數值或維護能力不足時停止相依工作。
 
 本次核准請求為四週試行、業務與財務各一位窗口參與，以及第四週成果檢討。企劃不請主管預先接受尚未量測的節省比例、採購承諾或全面推廣。
-</pre></details><details class="material-disclosure"><summary>B：文件交接完整企劃（展開閱讀與複製）</summary><div class="material-controls"><button class="nav-btn" data-gamma-copy="proposal-b" type="button">複製全文</button><a class="nav-btn" download="" href="assets/workplace/gamma/case-b/proposal.md" target="_blank" rel="noopener">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div><pre class="source-text" id="proposal-b"># 工作單位文件整理與交接改善試行企劃
+</pre></details><details><summary>B：文件交接完整企劃（展開閱讀與複製）</summary><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" download="" href="assets/workplace/gamma/case-b/proposal.md" rel="noopener" target="_blank">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div></figure><pre data-kind="複製"># 工作單位文件整理與交接改善試行企劃
 
 版本：2026-10-07。這是一份教學模擬企劃，試行尚未執行。文件範圍、角色、時間安排與驗收目標均為提案設定，不能改寫成學員單位已核准的制度或已達成成效。
 
@@ -320,7 +910,7 @@ LLM 協助澄清與起草，Gamma 協助簡報排版。指標定義、數字核�
 請主管核准四週試行、文件與使用者各一位窗口、暫定每人每週三十分鐘，以及第四週成果檢討。核准後確認開始日期、作業範圍、來源與文件確認人，不新增軟體採購。
 
 第四週依來源正確性、獨立使用、缺件改善與維護能力判斷續行。可修復問題先調整再測；必要來源或維護責任不足時停止相依工作。企劃不預先承諾工時節省比例，也不將試行方案寫成單位已生效制度。
-</pre></details></section><hr class="section-rule"/><section class="lesson-section" id="gamma-decision"><div class="section-eyebrow">(03)</div><h2 class="section-heading">先辨認主管要決定的事</h2><p class="body-text">企劃保存完整背景；簡報讓讀者在有限頁面內看出決策所需資訊。先寫出「請主管核准……」，再決定哪些內容支援這個請求。十頁是本次的呈現限制，包含封面與最後核准事項，不能用額外謝謝頁擠掉結論。</p><p class="body-text">原文中的狀態會影響讀者判斷。例如 B 的「預計建立六題問答」代表核准後才製作；寫成「已完成六題問答」會讓主管誤判試行進度。A 的三筆費用「待確認」需要回查，寫成「發現損失9,601元」會把待查資料變成已確認結論。</p><p class="body-text">保留事實、保留狀態，再精簡措辭。版面可以改，四週、角色、核准事項、金額單位與未量測成效等條件需維持來源原意。</p></section><hr class="section-rule"/><section class="lesson-section" id="gamma-example"><div class="section-eyebrow">(04)</div><h2 class="section-heading">看一份企劃如何縮成十頁</h2><p class="body-text">示範使用 A 的完整企劃。開啟 <a href="assets/workplace/gamma/case-a/outline-reference.md" target="_blank" rel="noopener">A來源對照</a> 與 <a href="assets/workplace/gamma/case-a/gamma-text.txt" target="_blank" rel="noopener">十頁參考文字</a>，先看第1、4、5與10頁；其餘頁面依同一邏輯組織。</p><p class="body-text">第1頁使用 P01／P10 的請求，讓主管知道要核准四週與兩位窗口。第4頁使用 P04 的營收基準，第5頁使用 P03／P04 的費用與規則。第10頁回到核准與檢討，讓主管可以採取下一步。</p><p class="body-text">以第4頁為例，來源 P04 提供三個月份營收，金額單位為萬元。依照期間排列可看出月份差異；來源沒有下滑原因與成本，所以這頁不能加入原因或毛利。</p><div class="table-scroll"><table class="lesson-table">
+</pre></details><p data-kind="眉標">(03)</p><h2>先辨認主管要決定的事</h2><p>企劃保存完整背景；簡報讓讀者在有限頁面內看出決策所需資訊。先寫出「請主管核准……」，再決定哪些內容支援這個請求。十頁是本次的呈現限制，包含封面與最後核准事項，不能用額外謝謝頁擠掉結論。</p><p>原文中的狀態會影響讀者判斷。例如 B 的「預計建立六題問答」代表核准後才製作；寫成「已完成六題問答」會讓主管誤判試行進度。A 的三筆費用「待確認」需要回查，寫成「發現損失9,601元」會把待查資料變成已確認結論。</p><p>保留事實、保留狀態，再精簡措辭。版面可以改，四週、角色、核准事項、金額單位與未量測成效等條件需維持來源原意。</p><p data-kind="眉標">(04)</p><h2>看一份企劃如何縮成十頁</h2><p>示範使用 A 的完整企劃。開啟 <a href="assets/workplace/gamma/case-a/outline-reference.md">A來源對照</a> 與 <a href="assets/workplace/gamma/case-a/gamma-text.txt">十頁參考文字</a>，先看第1、4、5與10頁；其餘頁面依同一邏輯組織。</p><p>第1頁使用 P01／P10 的請求，讓主管知道要核准四週與兩位窗口。第4頁使用 P04 的營收基準，第5頁使用 P03／P04 的費用與規則。第10頁回到核准與檢討，讓主管可以採取下一步。</p><p>以第4頁為例，來源 P04 提供三個月份營收，金額單位為萬元。依照期間排列可看出月份差異；來源沒有下滑原因與成本，所以這頁不能加入原因或毛利。</p><table>
 <thead>
 <tr>
 <th>第4頁要放的資料</th>
@@ -348,11 +938,9 @@ LLM 協助澄清與起草，Gamma 協助簡報排版。指標定義、數字核�
 <td>無成本、無原因調查</td>
 <td>避免超出資料支持的結論</td>
 </tr>
-</tbody></table></div><p class="body-text">第4頁參考完成文字：</p><blockquote>
-<p>課程模擬資料共50筆，涵蓋2026年2至4月，金額單位為萬元。2月2,991.0；3月3,434.2；4月1,280.4；合計7,705.6萬元。月份與產品比較需回查同一來源；資料沒有成本與原因調查，不能據此計算毛利或宣稱下滑原因。</p>
-</blockquote><p class="body-text">你可以用三列月份表呈現，也可以使用正確數值的圖表。用文字表格已能達成本次驗收；Gamma 畫出看似合理的曲線，仍需檢查其實際數字。</p><p class="body-text">第5頁應保留費用總額3,138,430元、兩項規則、E0010／E0130／E0188與待確認合計9,601元。三筆中有一組重複對，不能說成三組重複。完整十頁、組織理由與來源都已提供在上方參考檔，不需要自行猜出其他頁面。</p><p class="body-text">如果你選 B，開啟 <a href="assets/workplace/gamma/case-b/outline-reference.md" target="_blank" rel="noopener">B來源對照</a> 與 <a href="assets/workplace/gamma/case-b/gamma-text.txt" target="_blank" rel="noopener">B十頁參考文字</a>。B 第4頁說明核准後如何取得來源，第6頁說明預計問答與交接成果；它沒有銷售資料，不使用 A 的第4／5頁數字。</p></section><hr class="section-rule"/><section class="lesson-section" id="gamma-outline"><div class="section-eyebrow">(05)</div><h2 class="section-heading">用 LLM 產生自己的十頁大綱</h2><p class="body-text"><strong>現在使用：</strong>剛保存的 <code>企劃.txt</code>。產出：<code>10頁大綱.md</code>；供你核對內容，不直接全部貼入 Gamma。</p><div class="steps-wrap"><div class="step-block" id="gamma-outline-1"><div class="step-circle">1</div><div class="step-content"><div class="step-heading">1. 把大綱指令接上完整企劃</div><div class="step-body"><p>複製「十頁大綱提示詞」，貼入對話工具的新對話。在「以下是完整企劃：」下一行，接上 <code>企劃.txt</code> 全文後送出。</p><p>送出前查最後一段仍是自己的核准請求，且只包含所選一份企劃。</p></div></div></div><div class="step-block" id="gamma-outline-2"><div class="step-circle">2</div><div class="step-content"><div class="step-heading">2. 保存回答，確認有十頁</div><div class="step-body"><p>回答貼入文字存檔區，選「十頁大綱」，下載並重開 <code>10頁大綱.md</code>。確認第1到第10頁，封面和核准事項計入；來源清單留作製作筆記。</p><p>頁數不符時補「只重整為十頁，封面與核准事項計入，不增加新事實」一次。仍不符可人工整理，保留第一版並標明修改。</p></div></div></div><div class="step-block" id="gamma-outline-3"><div class="step-circle">3</div><div class="step-content"><div class="step-heading">3. 依每頁來源，核對數字與狀態</div><div class="step-body"><p>看每頁的「來源對應」，回所選企劃的對應小節。逐頁查重要數字、單位、角色、期間與核准事項；自己的企劃用原文小標題或支持句定位，不必造 P 編號。</p><p>A 看「9,601元待確認」有沒有變成損失；B 看「預計六題問答」有沒有變成已完成。四週與窗口安排都應保留原文狀態；新增採購零元也不能變成沒有任何工時成本。核對後保存修正版大綱，下一步才轉十段文字。</p></div></div></div></div><pre class="code-block"><code class="language-text">企劃已將這項資訊列為核准後確認，請保留其狀態，使用已提供的取得方法完成提案大綱。
+</tbody></table><p>第4頁參考完成文字：</p><blockquote><p>課程模擬資料共50筆，涵蓋2026年2至4月，金額單位為萬元。2月2,991.0；3月3,434.2；4月1,280.4；合計7,705.6萬元。月份與產品比較需回查同一來源；資料沒有成本與原因調查，不能據此計算毛利或宣稱下滑原因。</p></blockquote><p>你可以用三列月份表呈現，也可以使用正確數值的圖表。用文字表格已能達成本次驗收；Gamma 畫出看似合理的曲線，仍需檢查其實際數字。</p><p>第5頁應保留費用總額3,138,430元、兩項規則、E0010／E0130／E0188與待確認合計9,601元。三筆中有一組重複對，不能說成三組重複。完整十頁、組織理由與來源都已提供在上方參考檔，不需要自行猜出其他頁面。</p><p>如果你選 B，開啟 <a href="assets/workplace/gamma/case-b/outline-reference.md">B來源對照</a> 與 <a href="assets/workplace/gamma/case-b/gamma-text.txt">B十頁參考文字</a>。B 第4頁說明核准後如何取得來源，第6頁說明預計問答與交接成果；它沒有銷售資料，不使用 A 的第4／5頁數字。</p><p data-kind="眉標">(05)</p><h2>用 LLM 產生自己的十頁大綱</h2><p><strong>現在使用：</strong>剛保存的 <code>企劃.txt</code>。產出：<code>10頁大綱.md</code>；供你核對內容，不直接全部貼入 Gamma。</p><section data-kind="步驟" data-label="1"><h3>1. 把大綱指令接上完整企劃</h3><p>複製「十頁大綱提示詞」，貼入對話工具的新對話。在「以下是完整企劃：」下一行，接上 <code>企劃.txt</code> 全文後送出。</p><p>送出前查最後一段仍是自己的核准請求，且只包含所選一份企劃。</p></section><section data-kind="步驟" data-label="2"><h3>2. 保存回答，確認有十頁</h3><p>回答貼入文字存檔區，選「十頁大綱」，下載並重開 <code>10頁大綱.md</code>。確認第1到第10頁，封面和核准事項計入；來源清單留作製作筆記。</p><p>頁數不符時補「只重整為十頁，封面與核准事項計入，不增加新事實」一次。仍不符可人工整理，保留第一版並標明修改。</p></section><section data-kind="步驟" data-label="3"><h3>3. 依每頁來源，核對數字與狀態</h3><p>看每頁的「來源對應」，回所選企劃的對應小節。逐頁查重要數字、單位、角色、期間與核准事項；自己的企劃用原文小標題或支持句定位，不必造 P 編號。</p><p>A 看「9,601元待確認」有沒有變成損失；B 看「預計六題問答」有沒有變成已完成。四週與窗口安排都應保留原文狀態；新增採購零元也不能變成沒有任何工時成本。核對後保存修正版大綱，下一步才轉十段文字。</p></section><pre data-kind="複製">企劃已將這項資訊列為核准後確認，請保留其狀態，使用已提供的取得方法完成提案大綱。
 若仍有阻擋提案的重要缺件，指出缺少哪一段，不要自行補造。
-</code></pre><details class="material-disclosure"><summary>十頁大綱提示詞（展開複製，再接上自己的材料）</summary><div class="material-controls"><button class="nav-btn" data-gamma-copy="prompt-outline" type="button">複製全文</button><a class="nav-btn" download="" href="assets/workplace/gamma/prompts/outline.txt" target="_blank" rel="noopener">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div><pre class="source-text" id="prompt-outline">請把我在指令後貼入的完整企劃，轉成向主管提案的10頁大綱，使用繁體中文。
+</pre><details><summary>十頁大綱提示詞（展開複製，再接上自己的材料）</summary><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" download="" href="assets/workplace/gamma/prompts/outline.txt" rel="noopener" target="_blank">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div></figure><pre data-kind="複製">請把我在指令後貼入的完整企劃，轉成向主管提案的10頁大綱，使用繁體中文。
 
 唯一內容來源是企劃全文。不查網路，不新增公司事實、文件名、工時、預算、效率比例、已執行成效或採購承諾。保留企劃明示的教學模擬、尚未執行、試行期間、角色、時間安排、資源、核准事項及成效量測條件。不要把另一案例的角色或數字套入。
 
@@ -373,7 +961,7 @@ LLM 協助澄清與起草，Gamma 協助簡報排版。指標定義、數字核�
 
 大綱後另列來源核對清單，檢查頁數、來源、數字、單位與提案條件。清單不計入簡報，不生成第11頁。
 
-以下是完整企劃：</pre></details></section><hr class="section-rule"/><section class="lesson-section" id="gamma-text"><div class="section-eyebrow">(06)</div><h2 class="section-heading">整理 Gamma 要用的十段文字</h2><p class="body-text"><strong>現在使用：</strong>已核對的 <code>10頁大綱.md</code>。產出：<code>Gamma貼入文字.txt</code>；這份才是投影片文字。</p><div class="steps-wrap"><div class="step-block" id="gamma-text-1"><div class="step-circle">1</div><div class="step-content"><div class="step-heading">1. 移除製作說明，留下每頁要點</div><div class="step-body"><p>複製「十段文字轉換提示詞」，貼進原對話。在「以下是已核對大綱：」後接大綱全文，再送出。</p><p>每頁留標題和2–4個要點。來源表與版面建議留原大綱，供核對；十段文字只放投影片要呈現的內容。</p></div></div></div><div class="step-block" id="gamma-text-2"><div class="step-circle">2</div><div class="step-content"><div class="step-heading">2. 保存十段文字，檢查分隔</div><div class="step-body"><p>回答貼入文字存檔區，選「Gamma 貼入文字」，下載並重開 <code>Gamma貼入文字.txt</code>。</p><p>確認第1到第10頁，中間有九行獨立的 <code>---</code>。多出的前言、來源表或謝謝頁，依大綱移除；保留第一版及核准條件。</p></div></div></div><div class="step-block" id="gamma-text-3"><div class="step-circle">3</div><div class="step-content"><div class="step-heading">3. 對照大綱，再確認內容未改</div><div class="step-body"><p>比對十段文字與原大綱：第1頁保留模擬與尚未執行，第10頁保留核准請求；其他頁的重要數字、單位與待確認狀態也相同。真實企劃依其實際狀態，不套模擬標示。</p><p>轉換改錯時，以已核對大綱為基準修十段文字，或重轉一次；不要反過來改正確來源。下方 A／B 參考文字可協助比對，但不是自己產生的版本。</p></div></div></div></div><details class="material-disclosure"><summary>十段文字轉換提示詞（展開複製，再接上自己的材料）</summary><div class="material-controls"><button class="nav-btn" data-gamma-copy="prompt-gamma-text" type="button">複製全文</button><a class="nav-btn" download="" href="assets/workplace/gamma/prompts/gamma-text.txt" target="_blank" rel="noopener">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div><pre class="source-text" id="prompt-gamma-text">請把我在指令後貼入、已核對的10頁大綱，整理成Gamma可貼入的正式簡報文字。
+以下是完整企劃：</pre></details><p data-kind="眉標">(06)</p><h2>整理 Gamma 要用的十段文字</h2><p><strong>現在使用：</strong>已核對的 <code>10頁大綱.md</code>。產出：<code>Gamma貼入文字.txt</code>；這份才是投影片文字。</p><section data-kind="步驟" data-label="1"><h3>1. 移除製作說明，留下每頁要點</h3><p>複製「十段文字轉換提示詞」，貼進原對話。在「以下是已核對大綱：」後接大綱全文，再送出。</p><p>每頁留標題和2–4個要點。來源表與版面建議留原大綱，供核對；十段文字只放投影片要呈現的內容。</p></section><section data-kind="步驟" data-label="2"><h3>2. 保存十段文字，檢查分隔</h3><p>回答貼入文字存檔區，選「Gamma 貼入文字」，下載並重開 <code>Gamma貼入文字.txt</code>。</p><p>確認第1到第10頁，中間有九行獨立的 <code>---</code>。多出的前言、來源表或謝謝頁，依大綱移除；保留第一版及核准條件。</p></section><section data-kind="步驟" data-label="3"><h3>3. 對照大綱，再確認內容未改</h3><p>比對十段文字與原大綱：第1頁保留模擬與尚未執行，第10頁保留核准請求；其他頁的重要數字、單位與待確認狀態也相同。真實企劃依其實際狀態，不套模擬標示。</p><p>轉換改錯時，以已核對大綱為基準修十段文字，或重轉一次；不要反過來改正確來源。下方 A／B 參考文字可協助比對，但不是自己產生的版本。</p></section><details><summary>十段文字轉換提示詞（展開複製，再接上自己的材料）</summary><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" download="" href="assets/workplace/gamma/prompts/gamma-text.txt" rel="noopener" target="_blank">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div></figure><pre data-kind="複製">請把我在指令後貼入、已核對的10頁大綱，整理成Gamma可貼入的正式簡報文字。
 
 恰好10段，每段只有「第X頁：標題」與2至4個簡報要點，段落之間以獨立一行的---分隔。
 移除本頁主旨、版面建議、來源對應、講稿、核對清單及製作說明。來源對照另留在原大綱。
@@ -383,7 +971,7 @@ LLM 協助澄清與起草，Gamma 協助簡報排版。指標定義、數字核�
 只輸出10段正式簡報文字。
 
 以下是已核對大綱：
-</pre></details></section><hr class="section-rule"/><section class="lesson-section" id="gamma-generate"><div class="section-eyebrow">(07)</div><h2 class="section-heading">在 Gamma 確認大綱，再生成</h2><p class="body-text"><strong>現在使用：</strong>已核對的 <code>Gamma貼入文字.txt</code>。產出：可編輯的十張 Gamma 卡片；卡片就是簡報的一頁。</p><div class="steps-wrap"><div class="step-block" id="gamma-generate-1"><div class="step-circle">1</div><div class="step-content"><div class="step-heading">1. 依自己的畫面選一條入口</div><div class="step-body"><p>開啟 Gamma。首頁有訊息輸入框時，使用對話式入口（Agent）：展開下方生成指令，複製到輸入框，再接自己的十段文字並送出。這段指令要求繁體中文、十張、保留原文，讓 Gamma 負責排版。</p><p>若首頁提供「Use classic generator／使用經典生成器」，使用下方替代路徑即可。兩條只做一條，不重做兩份簡報。</p></div></div></div><div class="step-block" id="gamma-generate-2"><div class="step-circle">2</div><div class="step-content"><div class="step-heading">2. 生成前，檢查十張大綱</div><div class="step-body"><p>看到大綱時，數到十張；檢查封面、四週時程、人力資源，以及最後核准事項。若多出附錄或謝謝頁，要求移除額外卡片；若改了數字，要求依你提供的十段文字還原。</p><p>確認後才按畫面的生成控制。若要求選版型，選字易讀的簡潔版型；不需要先找圖片。若工具直接生成，完成後先做同樣核對，修正前不匯出交付。</p></div></div></div><div class="step-block" id="gamma-generate-3"><div class="step-circle">3</div><div class="step-content"><div class="step-heading">3. 保留自己的可編輯位置</div><div class="step-body"><p>生成完成，查看卡片列表是否十張。複製瀏覽器網址，先放到自己的大綱檔末尾並標「Gamma文件位置」；這個網址用來回原簡報修改，PDF不能取代它。</p><p>帳號不能生成時保存大綱與十段文字，記下卡住的位置，標「Gamma待補」。待工具可用從這一階段續做，不重新寫企劃。</p></div></div></div></div><h3 class="step-heading">首頁顯示訊息輸入框時</h3><h3 class="step-heading">介面提供「使用經典生成器」時</h3><details class="material-disclosure"><summary>Gamma 生成指令（展開複製，再接上自己的材料）</summary><div class="material-controls"><button class="nav-btn" data-gamma-copy="prompt-gamma-generate" type="button">複製全文</button><a class="nav-btn" download="" href="assets/workplace/gamma/prompts/gamma-generate.txt" target="_blank" rel="noopener">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div><pre class="source-text" id="prompt-gamma-generate">請將下方已確認的文字製作成繁體中文提案簡報，恰好10張卡片，封面與核准事項都計入。
+</pre></details><p data-kind="眉標">(07)</p><h2>在 Gamma 確認大綱，再生成</h2><p><strong>現在使用：</strong>已核對的 <code>Gamma貼入文字.txt</code>。產出：可編輯的十張 Gamma 卡片；卡片就是簡報的一頁。</p><section data-kind="步驟" data-label="1"><h3>1. 依自己的畫面選一條入口</h3><p>開啟 Gamma。首頁有訊息輸入框時，使用對話式入口（Agent）：展開下方生成指令，複製到輸入框，再接自己的十段文字並送出。這段指令要求繁體中文、十張、保留原文，讓 Gamma 負責排版。</p><p>若首頁提供「Use classic generator／使用經典生成器」，使用下方替代路徑即可。兩條只做一條，不重做兩份簡報。</p></section><section data-kind="步驟" data-label="2"><h3>2. 生成前，檢查十張大綱</h3><p>看到大綱時，數到十張；檢查封面、四週時程、人力資源，以及最後核准事項。若多出附錄或謝謝頁，要求移除額外卡片；若改了數字，要求依你提供的十段文字還原。</p><p>確認後才按畫面的生成控制。若要求選版型，選字易讀的簡潔版型；不需要先找圖片。若工具直接生成，完成後先做同樣核對，修正前不匯出交付。</p></section><section data-kind="步驟" data-label="3"><h3>3. 保留自己的可編輯位置</h3><p>生成完成，查看卡片列表是否十張。複製瀏覽器網址，先放到自己的大綱檔末尾並標「Gamma文件位置」；這個網址用來回原簡報修改，PDF不能取代它。</p><p>帳號不能生成時保存大綱與十段文字，記下卡住的位置，標「Gamma待補」。待工具可用從這一階段續做，不重新寫企劃。</p></section><h3>首頁顯示訊息輸入框時</h3><h3>介面提供「使用經典生成器」時</h3><details><summary>Gamma 生成指令（展開複製，再接上自己的材料）</summary><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" download="" href="assets/workplace/gamma/prompts/gamma-generate.txt" rel="noopener" target="_blank">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div></figure><pre data-kind="複製">請將下方已確認的文字製作成繁體中文提案簡報，恰好10張卡片，封面與核准事項都計入。
 每個「第X頁」對應一張卡片，---是分段標記。
 保持文字內容，不增加、刪除或改寫數字、單位、角色、時程、資源與提案條件。
 保留教學模擬、尚未執行、預計交付與待確認等狀態。
@@ -392,11 +980,10 @@ LLM 協助澄清與起草，Gamma 協助簡報排版。指標定義、數字核�
 生成前先讓我檢查10張卡片的大綱。不要發布或變更分享權限。
 
 以下是已確認的10頁文字：
-</pre></details>
-<details class="workbench-disclosure"><summary>替代路徑：畫面提供經典生成器時</summary><ol><li>選「Use classic generator」，再選「Paste in text／貼上文字」，貼入自己的十段文字。</li><li>指定簡報、十張卡片及繁體中文；文字處理選「Preserve this exact text／保留原文」，避免再改寫已核對內容。</li><li>數到十張並核對後生成；若轉進訊息介面，改用上方 Agent 路徑，不需兩條都做。</li></ol><p class="body-text"><a href="https://help.gamma.app/en/articles/11047840-how-can-i-import-slides-or-content-into-gamma" target="_blank" rel="noopener">Gamma 官方貼入與保留原文說明</a></p></details></section><hr class="section-rule"/><section class="lesson-section" id="gamma-export"><div class="section-eyebrow">(08)</div><h2 class="section-heading">修一項問題，開啟 PDF</h2><p class="body-text"><strong>現在使用：</strong>自己的十張 Gamma 卡片。產出：至少一項有理由的修訂與重開確認的 <code>提案.pdf</code>。</p><div class="steps-wrap"><div class="step-block" id="gamma-export-1"><div class="step-circle">1</div><div class="step-content"><div class="step-heading">1. 先查事實，再改一項閱讀問題</div><div class="step-body"><p>逐張對照已核對的十段文字，先查數字、期間、角色、模擬與待確認，再看段落或表格是否太密。選一項實際問題修改，例如把四週時程分成四列，讓每週交付看得出來。</p><p>可在原卡片直接編輯，或對 Agent 指定卡片與修改內容，並要求其他事實不變。自己的頁碼及角色要自己換，不能照貼另一案的數字。內容已正確時，可把最後核准請求分行或加粗，並記下為何較易讀，不需故意製造錯誤。</p></div></div></div><div class="step-block" id="gamma-export-2"><div class="step-circle">2</div><div class="step-content"><div class="step-heading">2. 播放檢查，匯出全部卡片</div><div class="step-body"><p>用簡報播放視圖從第1張看到第10張。播放畫面接近匯出樣子，先檢查標題、表格與文字是否可讀；修改後再看一次被改的卡片。</p><p>選右上「分享→匯出」，或右上「⋯→匯出」。在範圍下拉選「All cards／全部卡片」，再選 PDF；選目前卡片可能只下載一頁。這個操作是下載，不更動分享權限。<a href="https://help.gamma.app/en/articles/8022861-what-s-the-easiest-way-to-export-my-gamma" target="_blank" rel="noopener">Gamma 官方匯出說明</a></p></div></div></div><div class="step-block" id="gamma-export-3"><div class="step-circle">3</div><div class="step-content"><div class="step-heading">3. 重開 PDF，逐頁確認</div><div class="step-body"><p>到下載紀錄找到檔案，另存名稱 <code>提案.pdf</code> 並開啟。確認十頁，依序看有無截字、漏字、數字改變或字小到不能讀；不要只看封面。</p><p>只有一頁時回匯出改「全部卡片」；太密或截字時回原卡片調整段落或表格，保留必要內容，再匯出重開。A 試跑第7頁曾把第四週擠成窄直欄，修法是改成四個上下排列段落；修後仍需檢查 PDF 第7頁與總頁數，工具回報通過不能代替閱讀。</p></div></div></div></div><pre class="code-block"><code class="language-text">只調整第8張卡片的版面：主管、文件窗口、使用者窗口各自分行呈現，讓責任容易比較。
+</pre></details><details><summary>替代路徑：畫面提供經典生成器時</summary><ol><li>選「Use classic generator」，再選「Paste in text／貼上文字」，貼入自己的十段文字。</li><li>指定簡報、十張卡片及繁體中文；文字處理選「Preserve this exact text／保留原文」，避免再改寫已核對內容。</li><li>數到十張並核對後生成；若轉進訊息介面，改用上方 Agent 路徑，不需兩條都做。</li></ol><p><a href="https://help.gamma.app/en/articles/11047840-how-can-i-import-slides-or-content-into-gamma">Gamma 官方貼入與保留原文說明</a></p></details><p data-kind="眉標">(08)</p><h2>修一項問題，開啟 PDF</h2><p><strong>現在使用：</strong>自己的十張 Gamma 卡片。產出：至少一項有理由的修訂與重開確認的 <code>提案.pdf</code>。</p><section data-kind="步驟" data-label="1"><h3>1. 先查事實，再改一項閱讀問題</h3><p>逐張對照已核對的十段文字，先查數字、期間、角色、模擬與待確認，再看段落或表格是否太密。選一項實際問題修改，例如把四週時程分成四列，讓每週交付看得出來。</p><p>可在原卡片直接編輯，或對 Agent 指定卡片與修改內容，並要求其他事實不變。自己的頁碼及角色要自己換，不能照貼另一案的數字。內容已正確時，可把最後核准請求分行或加粗，並記下為何較易讀，不需故意製造錯誤。</p></section><section data-kind="步驟" data-label="2"><h3>2. 播放檢查，匯出全部卡片</h3><p>用簡報播放視圖從第1張看到第10張。播放畫面接近匯出樣子，先檢查標題、表格與文字是否可讀；修改後再看一次被改的卡片。</p><p>選右上「分享→匯出」，或右上「⋯→匯出」。在範圍下拉選「All cards／全部卡片」，再選 PDF；選目前卡片可能只下載一頁。這個操作是下載，不更動分享權限。<a href="https://help.gamma.app/en/articles/8022861-what-s-the-easiest-way-to-export-my-gamma">Gamma 官方匯出說明</a></p></section><section data-kind="步驟" data-label="3"><h3>3. 重開 PDF，逐頁確認</h3><p>到下載紀錄找到檔案，另存名稱 <code>提案.pdf</code> 並開啟。確認十頁，依序看有無截字、漏字、數字改變或字小到不能讀；不要只看封面。</p><p>只有一頁時回匯出改「全部卡片」；太密或截字時回原卡片調整段落或表格，保留必要內容，再匯出重開。A 試跑第7頁曾把第四週擠成窄直欄，修法是改成四個上下排列段落；修後仍需檢查 PDF 第7頁與總頁數，工具回報通過不能代替閱讀。</p></section><pre data-kind="複製">只調整第8張卡片的版面：主管、文件窗口、使用者窗口各自分行呈現，讓責任容易比較。
 保留原有所有文字、兩位窗口各每週30分鐘、零新增採購與工時另記等條件，不改其他卡片。
 完成後維持恰好10張，不發布或更動分享權限。
-</code></pre></section><hr class="section-rule"/><section class="lesson-section" id="gamma-handoff"><div class="section-eyebrow">(09)</div><h2 class="section-heading">完成你自己的提案</h2><p class="body-text"><strong>現在使用：</strong>來源企劃、大綱、十段文字、Gamma 文件位置與 PDF。沿用下方五欄短交接，不重抄十頁。</p><div class="steps-wrap"><div class="step-block" id="gamma-handoff-1"><div class="step-circle">1</div><div class="step-content"><div class="step-heading">1. 寫一段能續做的交接</div><div class="step-body"><p>展開「成果檢查與五欄短交接」，填最後五欄：讀者與請求、檔名、Gamma位置、修改與理由、待確認。接在自己的大綱檔末尾即可。</p><p>確認企劃、大綱、十段文字、Gamma網址與 PDF 都找得到：企劃查事實，大綱查安排，十段文字供生成，Gamma供編輯，PDF供閱讀。</p></div></div></div><div class="step-block" id="gamma-handoff-2"><div class="step-circle">2</div><div class="step-content"><div class="step-heading">2. 依完成物確認本次狀態</div><div class="step-body"><p>依清單開啟自己的大綱、Gamma與 PDF。確認十頁 PDF 可重開、Gamma可編輯，並說得出一項修改理由。</p><p>未生成或未匯出時，保存已有檔案並標待補。下次換企劃時，重新核對讀者、核准請求及來源。</p></div></div></div></div><details class="material-disclosure"><summary>成果檢查與五欄短交接（不重抄十頁）</summary><div class="material-controls"><button class="nav-btn" data-gamma-copy="quick-check" type="button">複製全文</button><a class="nav-btn" download="" href="assets/workplace/gamma/checks/quick-check.md" target="_blank" rel="noopener">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div><pre class="source-text" id="quick-check"># 我的 Gamma 提案完成檢查
+</pre><p data-kind="眉標">(09)</p><h2>完成你自己的提案</h2><p><strong>現在使用：</strong>來源企劃、大綱、十段文字、Gamma 文件位置與 PDF。沿用下方五欄短交接，不重抄十頁。</p><section data-kind="步驟" data-label="1"><h3>1. 寫一段能續做的交接</h3><p>展開「成果檢查與五欄短交接」，填最後五欄：讀者與請求、檔名、Gamma位置、修改與理由、待確認。接在自己的大綱檔末尾即可。</p><p>確認企劃、大綱、十段文字、Gamma網址與 PDF 都找得到：企劃查事實，大綱查安排，十段文字供生成，Gamma供編輯，PDF供閱讀。</p></section><section data-kind="步驟" data-label="2"><h3>2. 依完成物確認本次狀態</h3><p>依清單開啟自己的大綱、Gamma與 PDF。確認十頁 PDF 可重開、Gamma可編輯，並說得出一項修改理由。</p><p>未生成或未匯出時，保存已有檔案並標待補。下次換企劃時，重新核對讀者、核准請求及來源。</p></section><details><summary>成果檢查與五欄短交接（不重抄十頁）</summary><figure data-kind="示意"><div class="material-controls"><a class="nav-btn" download="" href="assets/workplace/gamma/checks/quick-check.md" rel="noopener" target="_blank">下載原檔</a><span aria-live="polite" data-copy-status="" role="status"></span></div></figure><pre data-kind="複製"># 我的 Gamma 提案完成檢查
 
 這是成品自查，直接在已有大綱、Gamma 與 PDF 上檢查，不需要另抄十頁內容。
 
@@ -425,16 +1012,10 @@ Gamma文件位置與PDF檔名：
 仍待確認或待補的內容：
 ```
 
-自己的企劃與來源有別於參考案例時，以自己的原文核對。Gamma 未能生成或匯出時，保留大綱、已完成狀態與卡點，完成狀態列「Gamma 待補」。參考文字可協助恢復操作，不能取代自己做過的大綱與修訂。</pre></details></section></div><div class="nav-footer">
-<a class="nav-btn" href="CH2-1.html" target="_blank" rel="noopener"><span aria-hidden="true">←</span> 返回 CH2 文字實作</a>
-<a class="nav-btn primary" href="CH3-1.html" target="_blank" rel="noopener">下一單元：Gemini Notebook 證據閱讀 <span aria-hidden="true">→</span></a>
-</div></main>
-<footer class="footer">
-<span class="footer-logo">弄一下工作室</span>
-<div class="footer-div"></div>
-<span class="footer-note">課程練習講義</span>
-<span class="footer-meta" data-built-at="2026-10-07" data-platform-version="Gamma Agent 2026-10-07／LLM平台中立">本頁以 Gamma Agent 2026-10-07／LLM平台中立 製作，2026-10</span>
-</footer>
+自己的企劃與來源有別於參考案例時，以自己的原文核對。Gamma 未能生成或匯出時，保留大綱、已完成狀態與卡點，完成狀態列「Gamma 待補」。參考文字可協助恢復操作，不能取代自己做過的大綱與修訂。</pre></details></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="CH2-1.html">← 上一節：依讀者完成文字與工作提案</a><a class="primary" href="CH3-1.html">下一章：第三章｜查核工作文件，完成可回查交接 →</a></nav>
+<footer class="footer"><span>弄一下工作室 · AI 入門即戰力：零基礎的 AI 入門應用</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div><div id="gamma-save-status"></div></div>
 <script>
 const fill=document.getElementById('prog');
 const strip=document.querySelector('.progress-strip');
@@ -452,7 +1033,6 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;const pct
   },{passive:true});
 })();
 </script>
-<!-- reveal-fallback v1 -->
 <script>setTimeout(function(){document.querySelectorAll('.reveal:not(.in),.section-rule:not(.in)').forEach(function(el){el.classList.add('in')})},1500);</script>
 <script src="assets/gamma-practice.js"></script>
 <script id="gamma-text-save-script">
@@ -471,6 +1051,9 @@ window.addEventListener('scroll',()=>{const h=document.documentElement;const pct
     status.textContent = '已送出下載：' + kind.value + '。請到下載資料夾重開確認全文。';
   });
 })();
-</script></body>
+</script>
+<script src="assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "ai-beginner-practical", "storeKey": "ai-beginner-practical_progress_v1", "prefKey": "ai-beginner-practical_prefs_v1", "page": {"type": "lesson", "key": "PRAC2-1.html", "rel": "", "ch": 2, "les": 2, "label": "第二章 2-2：把完整企劃做成十頁 Gamma 提案簡報"}},{map:window.__COURSE_MAP});</script>
+<script src="assets/course-shell/course-shell.js" defer></script>
+</body>
 </html>
-
